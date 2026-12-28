@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { Phone } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import CardShine, { CardReveal } from "@/components/kit/CardShine";
@@ -13,6 +14,7 @@ type Field = { name: string; label: string; type?: "text" | "email" | "tel" | "t
 type ContactRingFormProps = {
   title?: string;
   titleDim?: string;
+  phone?: { display: string; href: string };
   fields?: Field[];
   buttonText?: string;
   successText?: string;
@@ -29,6 +31,7 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const ContactRingForm = ({
   title = "Talk to us",
   titleDim = "we reply within a day",
+  phone,
   fields = [
     { name: "name", label: "Name", placeholder: "Your name" },
     { name: "email", label: "Email", type: "email", placeholder: "you@email.com" },
@@ -61,6 +64,17 @@ const ContactRingForm = ({
             <div>{title}</div>
             {titleDim && <div className="text-foreground/50">{titleDim}</div>}
           </h2>
+          {phone && (
+            <div className="mt-4 flex items-center">
+              <a
+                href={phone.href}
+                className="btn-link gap-2 text-[length:var(--text-body)] text-foreground/90 hover:text-foreground"
+              >
+                <Phone aria-hidden="true" className="size-4 text-accent" />
+                <span className="tabular-nums">{phone.display}</span>
+              </a>
+            </div>
+          )}
           <form onSubmit={form.onSubmit} className="mt-[clamp(2rem,4vw,3.5rem)] flex flex-col gap-4">
             {form.honeypot}
             {fields.map((field) => (

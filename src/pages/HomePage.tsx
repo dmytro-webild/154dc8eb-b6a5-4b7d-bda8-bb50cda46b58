@@ -24,7 +24,8 @@ export default function HomePage() {
           }}
           secondaryButton={{
             text: "Pozovite nas",
-            href: "tel:021000000"
+            href: "tel:+381601234567",
+            displayPhone: "060/123-4567"
           }}
         />
       </div>
@@ -156,7 +157,7 @@ export default function HomePage() {
             },
             {
               title: "How to cancel an appointment?",
-              description: "Call us at 021 000 000 as soon as you know you cannot make it."
+              description: "Call us at 060/123-4567 as soon as you know you cannot make it."
             },
             {
               title: "What should I tell the therapist?",
@@ -170,6 +171,10 @@ export default function HomePage() {
         <ContactRingForm
           title="Book Your Session"
           titleDim="Confirmed by call or message"
+          phone={{
+            display: "060/123-4567",
+            href: "tel:+381601234567"
+          }}
           fields={[
             {
               name: "name",
@@ -181,7 +186,7 @@ export default function HomePage() {
               name: "phone",
               label: "Phone Number",
               type: "tel",
-              placeholder: "021 000 000"
+              placeholder: "060/123-4567"
             },
             {
               name: "service",
@@ -207,7 +212,7 @@ export default function HomePage() {
           imageAlt="Side view woman working at a spa"
           successText="Inquiry sent. Appointment valid once confirmed."
           sendingText="Sending inquiry..."
-          errorText="Failed to send. Please call 021 000 000."
+          errorText="Failed to send. Please call 060/123-4567."
         />
       </div>
     </>
