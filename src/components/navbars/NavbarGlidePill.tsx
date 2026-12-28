@@ -75,7 +75,7 @@ export default function NavbarGlidePill({
           </motion.a>
           <motion.nav
             {...rise(1)}
-            aria-label="Main"
+            aria-label="Glavna navigacija"
             onPointerLeave={hidePill}
             className="relative hidden h-[3.125rem] items-center rounded-full bg-[color-mix(in_srgb,var(--glass-ink,white)_12%,transparent)] px-1 backdrop-blur-[14px] min-[94.5rem]:flex"
           >
@@ -102,7 +102,7 @@ export default function NavbarGlidePill({
             <DotArrowButton text={primaryButton.text} href={primaryButton.href} className="hidden lg:inline-flex" />
             <button
               type="button"
-              aria-label={open ? "Close menu" : "Open menu"}
+              aria-label={open ? "Zatvori meni" : "Otvori meni"}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
               className="relative flex size-[3.125rem] items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--glass-ink,white)_12%,transparent)] backdrop-blur-[14px] min-[94.5rem]:hidden"
@@ -114,7 +114,7 @@ export default function NavbarGlidePill({
         </div>
         <div className={`grid transition-[grid-template-rows] duration-500 ease-[var(--ease-out)] lg:ml-auto lg:w-[22rem] min-[94.5rem]:hidden ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`} inert={!open}>
           <div className="overflow-hidden">
-            <nav aria-label="Mobile" className="kit-card flex flex-col p-[1.375rem] lg:p-[1.125rem]">
+            <nav aria-label="Mobilna navigacija" className="kit-card flex flex-col p-[1.375rem] lg:p-[1.125rem]">
               {navItems.map((item) => (
                 <a key={item.href + item.name} href={item.href} onClick={() => setOpen(false)} className="border-b border-border py-3.5 text-[length:var(--text-h3)] tracking-[-0.035em] lg:py-3 lg:text-[length:var(--text-body-lg)] lg:tracking-[-0.02em]">
                   {item.name}

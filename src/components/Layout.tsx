@@ -12,19 +12,19 @@ export default function Layout() {
           brand="Mirta"
           navItems={[
             {
-              name: "Services",
+              name: "Usluge",
               href: "#features"
             },
             {
-              name: "About Us",
+              name: "O nama",
               href: "#about"
             },
             {
-              name: "Reviews",
+              name: "Utisci",
               href: "#testimonial"
             },
             {
-              name: "FAQ",
+              name: "Česta pitanja",
               href: "#faq"
             }
           ]}
