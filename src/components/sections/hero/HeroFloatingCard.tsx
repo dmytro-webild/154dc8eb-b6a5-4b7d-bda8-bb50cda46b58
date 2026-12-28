@@ -5,7 +5,6 @@ import { Reflector } from "three/examples/jsm/objects/Reflector.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import BlurReveal from "@/components/kit/BlurReveal";
 import DotArrowButton from "@/components/kit/DotArrowButton";
-import PhoneCallButton from "@/components/kit/PhoneCallButton";
 import { introSignal } from "@/components/kit/introSignal";
 import { createRenderer, releaseRenderer } from "@/components/kit/webgl";
 import { sideOf, useCoverNext } from "@/components/kit/sectionNeighbour";
@@ -18,7 +17,7 @@ type HeroFloatingCardProps = {
   titleMuted?: string;
   description?: string;
   primaryButton?: { text: string; href: string };
-  secondaryButton?: { text: string; href: string; displayPhone?: string };
+  secondaryButton?: { text: string; href: string };
   className?: string;
 };
 
@@ -566,17 +565,7 @@ export default function HeroFloatingCard({
             )}
             {secondaryButton && (
               <motion.div initial={reduce ? false : { opacity: 0, y: 26 }} animate={ready || reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 }} transition={{ duration: 1, ease: EASE, delay: ease(6) }} className="flex flex-1 lg:flex-none">
-                {secondaryButton.displayPhone ? (
-                  <PhoneCallButton
-                    text={secondaryButton.text}
-                    href={secondaryButton.href}
-                    displayPhone={secondaryButton.displayPhone}
-                    variant="secondary"
-                    className="w-full px-4 lg:w-auto lg:px-6"
-                  />
-                ) : (
-                  <DotArrowButton text={secondaryButton.text} href={secondaryButton.href} variant="secondary" className="w-full px-4 lg:w-auto lg:px-6" />
-                )}
+                <DotArrowButton text={secondaryButton.text} href={secondaryButton.href} variant="secondary" className="w-full px-4 lg:w-auto lg:px-6" />
               </motion.div>
             )}
           </div>
