@@ -1,5 +1,7 @@
 "use client";
 
+import { CALL_CONFIRM_HREF, useCallConfirm } from "@/components/kit/callConfirmContext";
+
 type DotArrowButtonProps = {
   text: string;
   href: string;
@@ -10,10 +12,12 @@ type DotArrowButtonProps = {
 };
 
 export default function DotArrowButton({ text, href, variant = "primary", dot, className, onClick }: DotArrowButtonProps) {
+  const callConfirm = useCallConfirm();
   const base = variant === "small" ? "btn-primary btn-small" : variant === "secondary" ? "btn-secondary" : "btn-primary";
   const showArrow = dot ?? variant !== "secondary";
-  return (
-    <a href={href} onClick={onClick} className={`${base} ${className ?? ""}`}>
+  const classes = `${base} ${className ?? ""}`;
+  const content = (
+    <>
       <p className="btn-label">{text}</p>
       {showArrow && (
         <div aria-hidden="true" className="btn-dot">
@@ -22,6 +26,28 @@ export default function DotArrowButton({ text, href, variant = "primary", dot, c
           </svg>
         </div>
       )}
+    </>
+  );
+
+  if (href === CALL_CONFIRM_HREF && callConfirm) {
+    return (
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        onClick={() => {
+          onClick?.();
+          callConfirm.openCallConfirm();
+        }}
+        className={classes}
+      >
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <a href={href} onClick={onClick} className={classes}>
+      {content}
     </a>
   );
 }
