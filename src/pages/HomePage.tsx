@@ -40,24 +40,24 @@ export default function HomePage() {
               description: "60 minutes of gentle full-body strokes designed to ease tension and introduce you to professional treatment.",
               href: "#contact",
               linkText: "Book now",
-              imageSrc: "https://img.b2bpic.net/free-photo/very-relaxed-young-brunette-taking-nap-massage-bed-hotel_662251-1798.jpg",
-              imageAlt: "Very relaxed young brunette taking a nap on a massage bed at a hotel"
+              imageSrc: "https://img.b2bpic.net/free-photo/physiotherapist-giving-massage-her-patient-clinic_23-2149115649.jpg",
+              imageAlt: "Physiotherapist giving a massage to her patient at the clinic"
             },
             {
               title: "Back and Neck Massage",
               description: "30 minutes focused on relieving tension built up from sitting at a desk or driving.",
               href: "#contact",
               linkText: "Book now",
-              imageSrc: "https://img.b2bpic.net/free-photo/physiotherapist-doing-healing-treatment-womans-neckchiropractic-adjustment-pain-relief-conceptoffice-syndrome_657921-315.jpg",
-              imageAlt: "Physiotherapist doing healing treatment on womans neckChiropractic adjustment pain relief conceptoffice syndrome"
+              imageSrc: "https://img.b2bpic.net/free-photo/female-osteopathist-treating-patient-indoors_23-2148776271.jpg",
+              imageAlt: "Female osteopathist treating a patient indoors"
             },
             {
               title: "Sports Massage",
               description: "60 minutes of firm deep pressure tailored for active individuals and regular workout routines.",
               href: "#contact",
               linkText: "Book now",
-              imageSrc: "https://img.b2bpic.net/free-photo/physiotherapist-examining-back-patient_107420-65811.jpg",
-              imageAlt: "Physiotherapist examining back of a patient"
+              imageSrc: "https://img.b2bpic.net/free-photo/top-view-man-massaging-patient_23-2150649805.jpg",
+              imageAlt: "Top view man massaging patient"
             },
             {
               title: "Hot Stone Massage",
@@ -72,8 +72,8 @@ export default function HomePage() {
               description: "60 minutes of side-by-side treatment for two people sharing the same peaceful session.",
               href: "#contact",
               linkText: "Book now",
-              imageSrc: "https://img.b2bpic.net/free-photo/asian-beautiful-woman-lying-relax-white-bed-spa_1150-3115.jpg",
-              imageAlt: "Asian beautiful woman lying relax on white bed in spa"
+              imageSrc: "https://img.b2bpic.net/free-photo/person-enjoying-spa-session_23-2151916532.jpg",
+              imageAlt: "Person enjoying a spa session"
             }
           ]}
         />
@@ -87,20 +87,20 @@ export default function HomePage() {
             {
               title: "Therapist Profile",
               description: "[DOPUNITI: name, title and therapist photo]",
-              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-man-doing-yoga-mat_23-2150170723.jpg",
-              imageAlt: "rose on towel with candles"
+              imageSrc: "https://img.b2bpic.net/free-photo/black-female-doctor-doing-her-job_52683-100397.jpg",
+              imageAlt: "Black female doctor doing her job"
             },
             {
               title: "Central Location",
               description: "Located at Primer ulice 1 in the center of Novi Sad.",
-              imageSrc: "https://img.b2bpic.net/free-photo/massage-table-with-white-sheets_23-2148531278.jpg",
-              imageAlt: "Massage table with white sheets"
+              imageSrc: "https://img.b2bpic.net/free-photo/tranquil-pool-oasis-meditation-space_23-2151935119.jpg",
+              imageAlt: "Tranquil pool oasis meditation space"
             },
             {
               title: "Working Hours",
               description: "Open Monday to Saturday 10 AM to 9 PM, Sunday closed.",
-              imageSrc: "https://img.b2bpic.net/free-photo/spa-arrangement-with-stones-candle_23-2148290942.jpg",
-              imageAlt: "Spa arrangement with stones and candle"
+              imageSrc: "https://img.b2bpic.net/free-photo/happy-man-wearing-bathrobe-talking-his-wife-while-enjoying-spa_637285-7456.jpg",
+              imageAlt: "Happy man wearing bathrobe and talking to his wife while enjoying at the spa"
             }
           ]}
         />
@@ -116,19 +116,19 @@ export default function HomePage() {
               quote: "Mesto za stvaran utisak klijenta.",
               name: "Leah Henderson",
               role: "Regular client",
-              imageSrc: "https://img.b2bpic.net/free-photo/cute-young-cozy-woman-indoor-portrait_624325-2836.jpg"
+              imageSrc: "https://img.b2bpic.net/free-photo/expressive-young-lady-posing-studio_176474-80340.jpg"
             },
             {
               quote: "Mesto za stvaran utisak klijenta.",
               name: "Jordan Carter",
               role: "Client",
-              imageSrc: "https://img.b2bpic.net/free-photo/outdoor-portrait-caucasian-woman-classic-jumpsuit-with-red-lipstick-by-hammock-vacation-outside-villa-hotel-sea-side_343596-468.jpg"
+              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-relaxing-spa-salon_176420-7564.jpg"
             },
             {
               quote: "Mesto za stvaran utisak klijenta.",
               name: "Olivia Turner",
               role: "Regular visitor",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-smiley-woman_23-2148504855.jpg"
+              imageSrc: "https://img.b2bpic.net/free-photo/herbal-spa-treatment-equipments-put-wooden-floor_1150-34507.jpg"
             }
           ]}
         />
@@ -217,8 +217,8 @@ export default function HomePage() {
           sentButtonText="Upit poslat"
           retryButtonText="Pokušajte ponovo"
           requiredMessage="Molimo Vas popunite ovo polje."
-          imageSrc="https://img.b2bpic.net/free-photo/side-view-woman-working-spa_23-2150911772.jpg"
-          imageAlt="Terapeutkinja u salonu za masažu"
+          imageSrc="https://img.b2bpic.net/free-photo/exfoliating-massage-spa-tools_23-2149871230.jpg"
+          imageAlt="Exfoliating massage at the spa tools"
           successText="Hvala Vam na upitu! Kontaktiraćemo Vas telefonom ili porukom kako bismo potvrdili termin."
           sendingText="Slanje upita..."
           errorText="Slanje upita nije uspelo. Molimo Vas pokušajte ponovo ili nas pozovite na 060/123-4567."
