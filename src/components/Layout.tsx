@@ -1,0 +1,120 @@
+import { Outlet } from "react-router-dom";
+import NavbarGlidePill from "@/components/navbars/NavbarGlidePill";
+import FooterRingHorizon from "@/components/sections/footer/FooterRingHorizon";
+
+export default function Layout() {
+  return (
+    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="glass" data-pattern="none">
+      <header data-webild-section="Header">
+        <NavbarGlidePill
+          brand="Mirta"
+          navItems={[
+            {
+              name: "Services",
+              href: "#features"
+            },
+            {
+              name: "About Us",
+              href: "#about"
+            },
+            {
+              name: "Reviews",
+              href: "#testimonial"
+            },
+            {
+              name: "FAQ",
+              href: "#faq"
+            }
+          ]}
+          primaryButton={{
+            text: "Book Appointment",
+            href: "#contact"
+          }}
+          secondaryButton={{
+            text: "Call Us",
+            href: "tel:021000000"
+          }}
+        />
+      </header>
+      <main className="flex-grow" data-button="default" data-card="glass" data-pattern="none">
+        <Outlet />
+      </main>
+      <footer data-webild-section="Footer" data-section="footer">
+        <FooterRingHorizon
+          brand="Mirta"
+          titleMuted="Massage salon in the center"
+          title="of Novi Sad"
+          note="Relax, sports, and back massage in the center of Novi Sad. Schedule your appointment by phone or through our form."
+          primaryButton={{
+            text: "Book an appointment",
+            href: "#contact"
+          }}
+          columns={[
+            {
+              title: "Navigation",
+              links: [
+                {
+                  text: "Services & Prices",
+                  href: "#features"
+                },
+                {
+                  text: "About Us",
+                  href: "#about"
+                },
+                {
+                  text: "Gift Vouchers",
+                  href: "#contact"
+                },
+                {
+                  text: "FAQ",
+                  href: "#faq"
+                }
+              ]
+            },
+            {
+              title: "Contact",
+              links: [
+                {
+                  text: "Primer ulice 1, Novi Sad",
+                  href: "#contact"
+                },
+                {
+                  text: "021 000 000",
+                  href: "tel:021000000"
+                },
+                {
+                  text: "Monday–Saturday: 10–21 h",
+                  href: "#contact"
+                }
+              ]
+            },
+            {
+              title: "Social",
+              links: [
+                {
+                  text: "[DOPUNITI: Instagram link]",
+                  href: "#"
+                },
+                {
+                  text: "[DOPUNITI: Facebook link]",
+                  href: "#"
+                }
+              ]
+            }
+          ]}
+          copyright="© 2026 Mirta. [DOPUNITI: company name, PIB: 021000000 and registration number]. All rights reserved."
+          legal={[
+            {
+              text: "Privacy Policy",
+              href: "#"
+            },
+            {
+              text: "[DOPUNITI: Company Info & PIB]",
+              href: "#"
+            }
+          ]}
+        />
+      </footer>
+    </div>
+  );
+}
