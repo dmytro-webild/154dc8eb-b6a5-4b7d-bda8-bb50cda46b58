@@ -54,12 +54,12 @@ const ZEN_STONES: StoneSpec[] = [
     tiltZ: -0.028,
     seed: 11.7,
     flattenBottom: 0.42,
-    baseHex: "#2e3936",
-    veinHex: "#182f28",
-    highlightHex: "#556b64",
-    roughness: 0.30,
-    clearcoat: 0.52,
-    metalness: 0.09,
+    baseHex: "#f3f2ee",
+    veinHex: "#d5d8d4",
+    highlightHex: "#ffffff",
+    roughness: 0.32,
+    clearcoat: 0.42,
+    metalness: 0.03,
     bobAmp: 0.032,
     bobSpeed: 0.72,
     bobPhase: 0,
@@ -74,12 +74,12 @@ const ZEN_STONES: StoneSpec[] = [
     tiltZ: 0.048,
     seed: 29.3,
     flattenBottom: 0.32,
-    baseHex: "#1c483b",
-    veinHex: "#0f2e24",
-    highlightHex: "#467d6c",
-    roughness: 0.25,
-    clearcoat: 0.64,
-    metalness: 0.11,
+    baseHex: "#f7f5f0",
+    veinHex: "#dadcd7",
+    highlightHex: "#ffffff",
+    roughness: 0.27,
+    clearcoat: 0.50,
+    metalness: 0.03,
     bobAmp: 0.044,
     bobSpeed: 0.84,
     bobPhase: 1.6,
@@ -94,12 +94,12 @@ const ZEN_STONES: StoneSpec[] = [
     tiltZ: -0.042,
     seed: 47.1,
     flattenBottom: 0.24,
-    baseHex: "#3a4641",
-    veinHex: "#20312b",
-    highlightHex: "#7b6e58",
-    roughness: 0.21,
-    clearcoat: 0.74,
-    metalness: 0.14,
+    baseHex: "#faf9f6",
+    veinHex: "#e0dcd3",
+    highlightHex: "#ffffff",
+    roughness: 0.23,
+    clearcoat: 0.56,
+    metalness: 0.04,
     bobAmp: 0.056,
     bobSpeed: 0.96,
     bobPhase: 3.1,
@@ -309,15 +309,19 @@ const createStoneMaps = (spec: StoneSpec, size: number) => {
         const swirl = THREE.MathUtils.clamp((Math.sin((ny * 2.1 + m1 * 2.7 + m2 * 0.9) * Math.PI) + 1) * 0.5, 0, 1);
         const mineral = Math.pow(Math.max(0, 1 - Math.abs(Math.sin(ny * 5.2 + m1 * 3.5))), 14);
 
-        tmpColor.copy(baseColor).lerp(veinColor, swirl * 0.55);
-        tmpColor.lerp(hiColor, Math.max(0, m2 * 0.35 + mineral * 0.38));
+        tmpColor.copy(baseColor).lerp(veinColor, swirl * 0.42);
+        tmpColor.lerp(hiColor, Math.max(0, m2 * 0.32 + mineral * 0.36));
 
-        // Subtle warm wet darkening toward the underside
-        const shade = 0.62 + 0.38 * damp + (grain - 0.5) * 0.05;
+        // Gentle underside shading while keeping the stones unmistakably white
+        const shade = 0.82 + 0.18 * damp + (grain - 0.5) * 0.03;
+        const toSrgb = (v: number) => {
+          const c = THREE.MathUtils.clamp(v, 0, 1);
+          return Math.round((c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - 0.055) * 255);
+        };
         const idx = (y * size + x) * 4;
-        cImg.data[idx] = Math.round(THREE.MathUtils.clamp(tmpColor.r * shade, 0, 1) * 255);
-        cImg.data[idx + 1] = Math.round(THREE.MathUtils.clamp(tmpColor.g * shade, 0, 1) * 255);
-        cImg.data[idx + 2] = Math.round(THREE.MathUtils.clamp(tmpColor.b * shade, 0, 1) * 255);
+        cImg.data[idx] = toSrgb(tmpColor.r * shade);
+        cImg.data[idx + 1] = toSrgb(tmpColor.g * shade);
+        cImg.data[idx + 2] = toSrgb(tmpColor.b * shade);
         cImg.data[idx + 3] = 255;
 
         // Slightly smoother polished crown, subtly more textured mineral bands
@@ -617,10 +621,10 @@ export default function HeroZenWater({
     scene.add(sky);
 
     // Balanced spa studio lighting with soft cast shadows
-    const hemi = new THREE.HemisphereLight("#8fd8bd", "#062018", 0.9);
+    const hemi = new THREE.HemisphereLight("#e6efeb", "#0c2820", 0.95);
     scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight("#f6e4c6", 2.2);
+    const keyLight = new THREE.DirectionalLight("#f6e4c6", 2.1);
     keyLight.position.set(5.5, 8.2, 6.2);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(shadowSize, shadowSize);
@@ -635,17 +639,17 @@ export default function HeroZenWater({
     scene.add(keyLight);
 
     // Warm champagne rim light tracing stone contours
-    const rimLight = new THREE.DirectionalLight("#e6c48f", 1.8);
+    const rimLight = new THREE.DirectionalLight("#e6c48f", 1.65);
     rimLight.position.set(-1.5, 4.5, -5.5);
     scene.add(rimLight);
 
     // Discreet copper side fill
-    const copperFill = new THREE.PointLight("#cb8c60", 14, 14, 1.7);
+    const copperFill = new THREE.PointLight("#cb8c60", 11, 14, 1.7);
     copperFill.position.set(5.2, 1.9, 2.2);
     scene.add(copperFill);
 
-    // Soft emerald water bounce up toward the underside of each stone
-    const waterBounce = new THREE.PointLight("#43b68e", 11, 10, 1.8);
+    // Subtle emerald water bounce up toward the underside of each stone
+    const waterBounce = new THREE.PointLight("#6ec4a3", 6.5, 10, 1.8);
     waterBounce.position.set(1.6, 0.25, 1.2);
     scene.add(waterBounce);
 
@@ -672,12 +676,12 @@ export default function HeroZenWater({
         roughness: 1.0,
         metalness: spec.metalness,
         clearcoat: spec.clearcoat,
-        clearcoatRoughness: 0.22,
-        reflectivity: 0.85,
-        sheen: 0.12,
-        sheenColor: new THREE.Color("#79bfa3"),
+        clearcoatRoughness: 0.24,
+        reflectivity: 0.72,
+        sheen: 0.08,
+        sheenColor: new THREE.Color("#f5f3ee"),
         sheenRoughness: 0.65,
-        envMapIntensity: 1.45,
+        envMapIntensity: 0.85,
       });
 
       const mesh = new THREE.Mesh(geo, mat);
@@ -1448,7 +1452,7 @@ export default function HeroZenWater({
 
         <canvas
           ref={canvasRef}
-          aria-label="Interaktivna 3D Zen skulptura od tri glatka kamena sa šampanj zlatnim prstenom iznad mirne tamnozelene vode"
+          aria-label="Interaktivna 3D Zen skulptura od tri glatka bela kamena sa šampanj zlatnim prstenom iznad mirne tamnozelene vode"
           className="absolute inset-0 block size-full touch-pan-y select-none"
         />
 
