@@ -1,10 +1,12 @@
 import { Outlet } from "react-router-dom";
 import NavbarGlidePill from "@/components/navbars/NavbarGlidePill";
 import FooterRingHorizon from "@/components/sections/footer/FooterRingHorizon";
+import { CallConfirmProvider } from "@/components/kit/CallConfirmModal";
 
 export default function Layout() {
   return (
-    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="glass" data-pattern="none">
+    <CallConfirmProvider>
+      <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="glass" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarGlidePill
           brand="Mirta"
@@ -115,6 +117,7 @@ export default function Layout() {
           ]}
         />
       </footer>
-    </div>
+      </div>
+    </CallConfirmProvider>
   );
 }
