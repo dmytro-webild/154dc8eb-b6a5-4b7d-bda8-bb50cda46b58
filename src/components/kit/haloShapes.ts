@@ -231,7 +231,7 @@ export const HALO_SHAPES: Record<string, HaloShapeDef> = {
   split: {
     id: "split",
     label: "Split",
-    alt: "A glass sphere that parts in two around a pearl, floating above still water",
+    alt: "Staklena sfera koja se deli na dva dela oko bisera, lebdeći iznad mirne vode",
     industries: ["wellness", "skincare", "beauty", "health clinics", "biotech", "jewellery", "luxury retail", "perfume", "watches"],
     build: split,
   },
