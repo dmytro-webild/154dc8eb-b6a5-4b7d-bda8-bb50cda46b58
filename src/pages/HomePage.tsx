@@ -24,8 +24,7 @@ export default function HomePage() {
           }}
           secondaryButton={{
             text: "Pozovite nas",
-            href: "tel:+38121000000",
-            displayPhone: "021/000-000"
+            href: "tel:+38121000000"
           }}
         />
       </div>
