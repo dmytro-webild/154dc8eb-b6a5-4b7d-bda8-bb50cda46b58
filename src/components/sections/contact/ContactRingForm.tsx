@@ -62,8 +62,8 @@ const ContactRingForm = ({
   sendingText = "Sending...",
   errorText = "Not sent, please try again",
   requiredMessage = "Molimo Vas popunite ovo polje.",
-  imageSrc = "https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&w=1200",
-  imageAlt = "A person working on a laptop",
+  imageSrc = "https://img.b2bpic.net/free-photo/young-friendly-operator-woman-agent-with-headsets-beautiful-business-woman-wearing-microphone-headset-working-office-as-telemarketing-customer-service-agent-call-center-job-concept_657921-1733.jpg",
+  imageAlt = "Young friendly operator woman agent with headsets Beautiful business woman wearing microphone headset working in the off",
   ariaLabel,
   className,
 }: ContactRingFormProps) => {
