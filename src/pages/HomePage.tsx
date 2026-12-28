@@ -16,10 +16,10 @@ export default function HomePage() {
       <div id="home" data-webild-section="HeroFloatingCard" data-webild-section-id="HeroFloatingCard-1" data-section="home">
         <HeroFloatingCard
           shape="split"
-          title="Massage in the center of Novi Sad"
-          description="Five types of massage, 30-75 mins. Book by phone."
+          title="Masaža u centru Novog Sada"
+          description="Pet vrsta masaže, 30–75 min. Zakažite telefonom."
           primaryButton={{
-            text: "Book appointment",
+            text: "Zakažite termin",
             href: "#contact"
           }}
           secondaryButton={{
