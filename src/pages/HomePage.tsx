@@ -24,8 +24,8 @@ export default function HomePage() {
           }}
           secondaryButton={{
             text: "Pozovite nas",
-            href: "tel:+381601234567",
-            displayPhone: "060/123-4567"
+            href: "tel:+38121000000",
+            displayPhone: "021/000-000"
           }}
         />
       </div>
@@ -173,7 +173,7 @@ export default function HomePage() {
           titleDim="Confirmed by call or message"
           phone={{
             display: "060/123-4567",
-            href: "tel:+381601234567"
+            href: "tel:+38121000000"
           }}
           fields={[
             {
