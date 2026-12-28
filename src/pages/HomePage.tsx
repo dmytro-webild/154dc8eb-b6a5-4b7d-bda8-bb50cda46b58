@@ -1,4 +1,4 @@
-import HeroFloatingCard from "@/components/sections/hero/HeroFloatingCard";
+import HeroZenWater from "@/components/sections/hero/HeroZenWater";
 import FeaturesGlassSheen from "@/components/sections/features/FeaturesGlassSheen";
 import AboutRingStatement from "@/components/sections/about/AboutRingStatement";
 import TestimonialRingQuotes from "@/components/sections/testimonial/TestimonialRingQuotes";
@@ -13,9 +13,8 @@ export default function HomePage() {
         brand="Mirta"
       />
 
-      <div id="home" data-webild-section="HeroFloatingCard" data-webild-section-id="HeroFloatingCard-1" data-section="home">
-        <HeroFloatingCard
-          shape="split"
+      <div id="home" data-webild-section="HeroZenWater" data-webild-section-id="HeroFloatingCard-1" data-section="home">
+        <HeroZenWater
           title="Masaža u centru Novog Sada"
           description=""
           primaryButton={{
