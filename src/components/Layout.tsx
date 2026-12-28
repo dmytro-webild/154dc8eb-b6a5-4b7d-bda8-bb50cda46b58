@@ -29,7 +29,7 @@ export default function Layout() {
             }
           ]}
           primaryButton={{
-            text: "Book Appointment",
+            text: "Zakažite termin",
             href: "#contact"
           }}
           secondaryButton={{
