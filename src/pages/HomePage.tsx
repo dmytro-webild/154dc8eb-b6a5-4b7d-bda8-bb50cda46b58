@@ -17,7 +17,7 @@ export default function HomePage() {
         <HeroFloatingCard
           shape="split"
           title="Masaža u centru Novog Sada"
-          description="Pet vrsta masaže, 30–75 min. Zakažite telefonom."
+          description=""
           primaryButton={{
             text: "Zakažite termin",
             href: "#contact"
