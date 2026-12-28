@@ -168,50 +168,61 @@ export default function HomePage() {
 
       <div id="contact" data-webild-section="ContactRingForm" data-webild-section-id="ContactRingForm-1" data-section="contact">
         <ContactRingForm
-          title="Book Your Session"
-          titleDim="Confirmed by call or message"
+          ariaLabel="Kontakt i zakazivanje termina"
+          title="Zakažite termin"
+          titleDim="Potvrda pozivom ili porukom"
+          subject="Novi zahtev za termin – Mirta"
+          bookingStatus="Čeka potvrdu vlasnika salona"
           phone={{
             display: "060/123-4567",
             href: "tel:+38121000000"
           }}
           fields={[
             {
-              name: "name",
-              label: "Your Name",
+              name: "ime_i_prezime",
+              label: "Ime i prezime",
               type: "text",
-              placeholder: "Your full name"
+              placeholder: "Vaše ime i prezime",
+              required: true
             },
             {
-              name: "phone",
-              label: "Phone Number",
+              name: "broj_telefona",
+              label: "Broj telefona",
               type: "tel",
-              placeholder: "060/123-4567"
+              placeholder: "060/123-4567",
+              required: true
             },
             {
-              name: "service",
-              label: "Massage Type",
+              name: "vrsta_masaze",
+              label: "Vrsta masaže",
               type: "text",
-              placeholder: "Relax, Sports or Voucher"
+              placeholder: "Relaks, sportska ili poklon vaučer",
+              required: true
             },
             {
-              name: "date",
-              label: "Preferred Day",
+              name: "zeljeni_dan",
+              label: "Željeni dan",
               type: "text",
-              placeholder: "e.g. Monday"
+              placeholder: "npr. ponedeljak",
+              required: true
             },
             {
-              name: "time",
-              label: "Preferred Time",
+              name: "zeljeno_vreme",
+              label: "Željeno vreme",
               type: "text",
-              placeholder: "e.g. 14:00"
+              placeholder: "npr. 14:00",
+              required: true
             }
           ]}
-          buttonText="Send Inquiry"
+          buttonText="Pošaljite upit"
+          sentButtonText="Upit poslat"
+          retryButtonText="Pokušajte ponovo"
+          requiredMessage="Molimo Vas popunite ovo polje."
           imageSrc="https://img.b2bpic.net/free-photo/side-view-woman-working-spa_23-2150911772.jpg"
-          imageAlt="Side view woman working at a spa"
-          successText="Inquiry sent. Appointment valid once confirmed."
-          sendingText="Sending inquiry..."
-          errorText="Failed to send. Please call 060/123-4567."
+          imageAlt="Terapeutkinja u salonu za masažu"
+          successText="Hvala Vam na upitu! Kontaktiraćemo Vas telefonom ili porukom kako bismo potvrdili termin."
+          sendingText="Slanje upita..."
+          errorText="Slanje upita nije uspelo. Molimo Vas pokušajte ponovo ili nas pozovite na 060/123-4567."
         />
       </div>
     </>
