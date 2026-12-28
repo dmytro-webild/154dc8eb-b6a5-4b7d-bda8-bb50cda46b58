@@ -23,7 +23,7 @@ export default function HomePage() {
             href: "#contact"
           }}
           secondaryButton={{
-            text: "Call us",
+            text: "Pozovite nas",
             href: "tel:021000000"
           }}
         />
