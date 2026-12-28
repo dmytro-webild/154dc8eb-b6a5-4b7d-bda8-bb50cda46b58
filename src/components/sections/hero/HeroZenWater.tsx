@@ -695,59 +695,6 @@ export default function HeroZenWater({
       disposables.push(geo, maps.map, maps.roughnessMap, mat);
     });
 
-    // Primary thin, elegant champagne gold orbiting ring
-    const ringPivot = new THREE.Group();
-    ringPivot.position.set(0, 1.56, 0);
-    sculptureGroup.add(ringPivot);
-
-    const goldRingGeo = new THREE.TorusGeometry(2.24, 0.018, lowPower ? 12 : 22, lowPower ? 96 : 180);
-    const goldRingMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color("#e8cfa1"),
-      emissive: new THREE.Color("#5a401f"),
-      emissiveIntensity: 0.22,
-      metalness: 0.96,
-      roughness: 0.18,
-      clearcoat: 0.45,
-      clearcoatRoughness: 0.15,
-      envMapIntensity: 2.0,
-    });
-    const goldRing = new THREE.Mesh(goldRingGeo, goldRingMat);
-    goldRing.rotation.set(1.18, 0.16, 0.24);
-    ringPivot.add(goldRing);
-    disposables.push(goldRingGeo, goldRingMat);
-
-    // Delicate champagne gold bead riding along the primary orbit ring
-    const beadGeo = new THREE.SphereGeometry(0.046, 16, 12);
-    const beadMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color("#f6e4bf"),
-      emissive: new THREE.Color("#c99d5e"),
-      emissiveIntensity: 0.65,
-      metalness: 0.95,
-      roughness: 0.12,
-      envMapIntensity: 2.0,
-    });
-    const orbitBead = new THREE.Mesh(beadGeo, beadMat);
-    orbitBead.position.set(2.24, 0, 0);
-    goldRing.add(orbitBead);
-    disposables.push(beadGeo, beadMat);
-
-    // Subtle secondary copper hairline ring counter-orbiting calmly
-    const copperRingGeo = new THREE.TorusGeometry(1.94, 0.0085, lowPower ? 10 : 14, lowPower ? 84 : 150);
-    const copperRingMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#c2855c"),
-      emissive: new THREE.Color("#4a2915"),
-      emissiveIntensity: 0.18,
-      metalness: 0.92,
-      roughness: 0.25,
-      transparent: true,
-      opacity: 0.56,
-      envMapIntensity: 1.75,
-    });
-    const copperRing = new THREE.Mesh(copperRingGeo, copperRingMat);
-    copperRing.rotation.set(1.28, -0.34, -0.32);
-    ringPivot.add(copperRing);
-    disposables.push(copperRingGeo, copperRingMat);
-
     // Subtle floating spa light dust motes
     const dust = createDustPoints(lowPower ? 30 : 62);
     const dustMat = dust.material as THREE.ShaderMaterial;
@@ -1305,13 +1252,6 @@ export default function HeroZenWater({
         mesh.rotation.z = spec.tiltZ + (reduced ? 0 : Math.cos(t * 0.48 + spec.bobPhase) * 0.018);
       });
 
-      // Orbiting champagne gold ring & subtle secondary copper hairline ring
-      ringPivot.position.y = 1.56 * (1 - smoothScroll * 0.16) + (reduced ? 0 : Math.sin(t * 0.6) * 0.03);
-      goldRing.rotation.z = 0.24 + (reduced ? 0 : t * 0.22);
-      goldRing.rotation.x = 1.18 + smoothScroll * 0.18 + (reduced ? 0 : Math.sin(t * 0.4) * 0.07);
-      copperRing.rotation.z = -0.32 - (reduced ? 0 : t * 0.15);
-      copperRing.rotation.y = -0.34 + (reduced ? 0 : Math.cos(t * 0.32) * 0.12);
-
       // Subtle camera parallax drift
       const camBaseX = 0;
       const camBaseY = isPortrait ? 2.7 : 2.45;
@@ -1452,7 +1392,7 @@ export default function HeroZenWater({
 
         <canvas
           ref={canvasRef}
-          aria-label="Interaktivna 3D Zen skulptura od tri glatka bela kamena sa šampanj zlatnim prstenom iznad mirne tamnozelene vode"
+          aria-label="Interaktivna 3D Zen skulptura od tri glatka bela kamena iznad mirne tamnozelene vode"
           className="absolute inset-0 block size-full touch-pan-y select-none"
         />
 
