@@ -28,10 +28,6 @@ export default function Layout() {
               href: "#faq"
             }
           ]}
-          primaryButton={{
-            text: "Zakažite termin",
-            href: "#contact"
-          }}
           secondaryButton={{
             text: "Pozovite nas",
             href: "tel:+38121000000"

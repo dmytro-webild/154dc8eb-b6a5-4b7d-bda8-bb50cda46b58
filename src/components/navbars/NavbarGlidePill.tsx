@@ -26,7 +26,7 @@ export default function NavbarGlidePill({
     { name: "Pricing", href: "#pricing" },
     { name: "Support", href: "#faq" },
   ],
-  primaryButton = { text: "Get started", href: "#contact" },
+  primaryButton,
   secondaryButton,
   className,
 }: NavbarGlidePillProps) {
@@ -99,7 +99,7 @@ export default function NavbarGlidePill({
           </motion.nav>
           <motion.div {...rise(2)} className="flex items-center gap-3 justify-self-end">
             {secondaryButton && <DotArrowButton text={secondaryButton.text} href={secondaryButton.href} variant="secondary" className="hidden min-[94.5rem]:inline-flex" />}
-            <DotArrowButton text={primaryButton.text} href={primaryButton.href} className="hidden lg:inline-flex" />
+            {primaryButton && <DotArrowButton text={primaryButton.text} href={primaryButton.href} className="hidden lg:inline-flex" />}
             <button
               type="button"
               aria-label={open ? "Zatvori meni" : "Otvori meni"}
@@ -120,10 +120,12 @@ export default function NavbarGlidePill({
                   {item.name}
                 </a>
               ))}
-              <div className={`mt-5 flex gap-3 ${secondaryButton ? "" : "lg:hidden"}`}>
-                {secondaryButton && <DotArrowButton text={secondaryButton.text} href={secondaryButton.href} variant="secondary" onClick={() => setOpen(false)} className="flex-1" />}
-                <DotArrowButton text={primaryButton.text} href={primaryButton.href} onClick={() => setOpen(false)} className="flex-1 lg:hidden" />
-              </div>
+              {(secondaryButton || primaryButton) && (
+                <div className={`mt-5 flex gap-3 ${secondaryButton ? "" : "lg:hidden"}`}>
+                  {secondaryButton && <DotArrowButton text={secondaryButton.text} href={secondaryButton.href} variant="secondary" onClick={() => setOpen(false)} className="flex-1" />}
+                  {primaryButton && <DotArrowButton text={primaryButton.text} href={primaryButton.href} onClick={() => setOpen(false)} className="flex-1 lg:hidden" />}
+                </div>
+              )}
             </nav>
           </div>
         </div>
