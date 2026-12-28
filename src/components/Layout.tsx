@@ -33,7 +33,7 @@ export default function Layout() {
             href: "#contact"
           }}
           secondaryButton={{
-            text: "Call Us",
+            text: "Pozovite nas",
             href: "tel:+38121000000"
           }}
         />
