@@ -28,10 +28,6 @@ export default function Layout() {
               href: "#faq"
             }
           ]}
-          secondaryButton={{
-            text: "Pozovite nas",
-            href: "tel:+38121000000"
-          }}
         />
       </header>
       <main className="flex-grow" data-button="default" data-card="glass" data-pattern="none">
