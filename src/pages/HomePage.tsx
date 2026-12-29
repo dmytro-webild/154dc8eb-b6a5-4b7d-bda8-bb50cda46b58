@@ -44,7 +44,7 @@ export default function HomePage() {
               imageAlt: "Physiotherapist giving a massage to her patient at the clinic"
             },
             {
-              title: "Back and Neck Massage",
+              title: "Masaža leđa i vrata",
               description: "30 minuta posvećenih ublažavanju napetosti nastale usled sedenja za radnim stolom ili vožnje.",
               href: "#contact",
               linkText: "Rezerviši odmah  ",
