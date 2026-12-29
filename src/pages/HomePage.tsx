@@ -97,8 +97,8 @@ export default function HomePage() {
               imageAlt: "Tranquil pool oasis meditation space"
             },
             {
-              title: "Working Hours",
-              description: "Open Monday to Saturday 10 AM to 9 PM, Sunday closed.",
+              title: "Radno vreme",
+              description: "Otvoreno od ponedeljka do subote, od 10 do 21 čas; nedeljom zatvoreno.",
               imageSrc: "https://img.b2bpic.net/free-photo/happy-man-wearing-bathrobe-talking-his-wife-while-enjoying-spa_637285-7456.jpg",
               imageAlt: "Happy man wearing bathrobe and talking to his wife while enjoying at the spa"
             }
