@@ -45,18 +45,18 @@ export default function Layout() {
           }}
           columns={[
             {
-              title: "Navigation",
+              title: "Navigacije",
               links: [
                 {
-                  text: "Services & Prices",
+                  text: "Usluge i cene ",
                   href: "#features"
                 },
                 {
-                  text: "About Us",
+                  text: "O nama",
                   href: "#about"
                 },
                 {
-                  text: "Gift Vouchers",
+                  text: "Poklon kartice",
                   href: "#contact"
                 },
                 {
