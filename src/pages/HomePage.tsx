@@ -52,7 +52,7 @@ export default function HomePage() {
               imageAlt: "Female osteopathist treating a patient indoors"
             },
             {
-              title: "Sports Massage",
+              title: "Sportska masaža",
               description: "60 minuta snažnog, dubinskog pritiska, prilagođenog aktivnim pojedincima i onima koji redovno vežbaju.",
               href: "#contact",
               linkText: "Book now",
