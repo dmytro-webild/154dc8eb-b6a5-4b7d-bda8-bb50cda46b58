@@ -82,7 +82,7 @@ export default function HomePage() {
       <div id="about" data-webild-section="AboutRingStatement" data-webild-section-id="AboutRingStatement-1" data-section="about">
         <AboutRingStatement
           tag="O nama"
-          title="„Mirta” je salon za masažu u centru Novog Sada. Od ponedeljka do subote nudimo pet vrsta masaža. [DOPUNITI: priča o salonu]"
+          title="„Mirta” je salon za masažu u centru Novog Sada. Od ponedeljka do subote nudimo pet vrsta masaža. "
           items={[
             {
               title: "Profil terapeuta",
