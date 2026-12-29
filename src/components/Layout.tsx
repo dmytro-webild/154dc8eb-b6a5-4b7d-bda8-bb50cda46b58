@@ -60,7 +60,7 @@ export default function Layout() {
                   href: "#contact"
                 },
                 {
-                  text: "FAQ",
+                  text: "Često postavljena pitanja",
                   href: "#faq"
                 }
               ]
