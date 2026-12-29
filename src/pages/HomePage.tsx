@@ -60,8 +60,8 @@ export default function HomePage() {
               imageAlt: "Top view man massaging patient"
             },
             {
-              title: "Hot Stone Massage",
-              description: "75 minutes of smooth heated stones combined with slow strokes for deep soothing warmth.",
+              title: "Masaža vrućim kamenjem",
+              description: "75 minuta tretmana glatkim, zagrejanim kamenjem u kombinaciji sa sporim pokretima, za duboku, umirujuću toplotu.",
               href: "#contact",
               linkText: "Book now",
               imageSrc: "https://img.b2bpic.net/free-photo/female-with-massage-stones-her-back_329181-18798.jpg",
