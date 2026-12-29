@@ -36,8 +36,8 @@ export default function HomePage() {
           description="Izaberite neku od pet specijalizovanih tehnika masaže, osmišljenih za opuštanje, rasterećenje mišića i oporavak."
           items={[
             {
-              title: "Relax Massage",
-              description: "60 minutes of gentle full-body strokes designed to ease tension and introduce you to professional treatment.",
+              title: "Opuštajuća masaža",
+              description: "60 minuta blagih pokreta po celom telu, osmišljenih da ublaže napetost i uvedu vas u svet profesionalnih tretmana.",
               href: "#contact",
               linkText: "Book now",
               imageSrc: "https://img.b2bpic.net/free-photo/physiotherapist-giving-massage-her-patient-clinic_23-2149115649.jpg",
