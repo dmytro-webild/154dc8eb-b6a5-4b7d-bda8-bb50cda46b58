@@ -158,8 +158,8 @@ export default function HomePage() {
               description: "Pozovite nas na 060/123-4567 čim saznate da nećete moći da dođete."
             },
             {
-              title: "What should I tell the therapist?",
-              description: "Say if you are pregnant, had a recent injury or surgery, or have a health problem. If you are not sure if massage is right for you, consult your doctor first."
+              title: "Šta bi trebalo da kažem terapeutu?",
+              description: "Navedite ako ste trudni, ako ste nedavno imali povredu ili operaciju, ili ako imate neki zdravstveni problem. Ako niste sigurni da li je masaža prava stvar za vas, prvo se posavetujte sa svojim lekarom."
             }
           ]}
         />
