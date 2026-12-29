@@ -139,9 +139,9 @@ export default function HomePage() {
           tag="Informacije"
           title="Često postavljana "
           titleDim=" pitanja"
-          description="Everything you need to know before visiting."
+          description="Sve što treba da znate pre posete."
           primaryButton={{
-            text: "Contact us",
+            text: "Kontaktirajte nas",
             href: "#contact"
           }}
           items={[
