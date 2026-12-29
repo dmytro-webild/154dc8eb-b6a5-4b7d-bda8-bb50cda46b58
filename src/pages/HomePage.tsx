@@ -45,7 +45,7 @@ export default function HomePage() {
             },
             {
               title: "Back and Neck Massage",
-              description: "30 minutes focused on relieving tension built up from sitting at a desk or driving.",
+              description: "30 minuta posvećenih ublažavanju napetosti nastale usled sedenja za radnim stolom ili vožnje.",
               href: "#contact",
               linkText: "Rezerviši odmah  ",
               imageSrc: "https://img.b2bpic.net/free-photo/female-osteopathist-treating-patient-indoors_23-2148776271.jpg",
