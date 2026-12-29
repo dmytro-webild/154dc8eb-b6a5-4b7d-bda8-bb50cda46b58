@@ -109,7 +109,7 @@ export default function HomePage() {
       <div id="testimonial" data-webild-section="TestimonialRingQuotes" data-webild-section-id="TestimonialRingQuotes-1" data-section="testimonial">
         <TestimonialRingQuotes
           tag="Utisci"
-          title="What clients say"
+          title="Šta klijenti kažu"
           titleDim="o salonu za masažu „Mirta”"
           items={[
             {
