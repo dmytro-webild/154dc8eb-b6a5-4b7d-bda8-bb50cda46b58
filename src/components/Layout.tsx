@@ -36,8 +36,8 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer">
         <FooterRingHorizon
           brand="Mirta"
-          titleMuted="Massage salon in the center"
-          title="of Novi Sad"
+          titleMuted="Salon za masažu u centru"
+          title="Novog Sada"
           note="Relax, sports, and back massage in the center of Novi Sad. Schedule your appointment by phone or through our form."
           primaryButton={{
             text: "Book an appointment",
