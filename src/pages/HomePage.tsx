@@ -33,7 +33,7 @@ export default function HomePage() {
           tag="Services"
           title="Masažni tretmani prilagođeni vašem telu"
           titleDim=""
-          description="Choose from five dedicated massage techniques designed for relaxation, muscle relief, and recovery."
+          description="Izaberite neku od pet specijalizovanih tehnika masaže, osmišljenih za opuštanje, rasterećenje mišića i oporavak."
           items={[
             {
               title: "Relax Massage",
