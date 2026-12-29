@@ -40,7 +40,7 @@ export default function Layout() {
           title="Novog Sada"
           note="Relax, sports, and back massage in the center of Novi Sad. Schedule your appointment by phone or through our form."
           primaryButton={{
-            text: "Book an appointment",
+            text: "Zakažite termin",
             href: "#contact"
           }}
           columns={[
