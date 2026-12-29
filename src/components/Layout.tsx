@@ -83,7 +83,7 @@ export default function Layout() {
               ]
             },
             {
-              title: "Social",
+              title: "Društvene mreže",
               links: [
                 {
                   text: "[DOPUNITI: Instagram link]",
