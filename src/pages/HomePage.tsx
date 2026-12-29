@@ -55,7 +55,7 @@ export default function HomePage() {
               title: "Sportska masaža",
               description: "60 minuta snažnog, dubinskog pritiska, prilagođenog aktivnim pojedincima i onima koji redovno vežbaju.",
               href: "#contact",
-              linkText: "Book now",
+              linkText: "Rezerviši odmah ",
               imageSrc: "https://img.b2bpic.net/free-photo/top-view-man-massaging-patient_23-2150649805.jpg",
               imageAlt: "Top view man massaging patient"
             },
