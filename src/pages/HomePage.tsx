@@ -120,14 +120,14 @@ export default function HomePage() {
             },
             {
               quote: "Mesto za stvaran utisak klijenta.",
-              name: "Jordan Carter",
-              role: "Client",
+              name: "Sofija Popović",
+              role: "Klijent",
               imageSrc: "https://img.b2bpic.net/free-photo/young-woman-relaxing-spa-salon_176420-7564.jpg"
             },
             {
               quote: "Mesto za stvaran utisak klijenta.",
-              name: "Olivia Turner",
-              role: "Regular visitor",
+              name: "Sandra Lešić",
+              role: "Regularni posetilac",
               imageSrc: "https://img.b2bpic.net/free-photo/herbal-spa-treatment-equipments-put-wooden-floor_1150-34507.jpg"
             }
           ]}
