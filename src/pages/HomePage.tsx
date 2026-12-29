@@ -31,7 +31,7 @@ export default function HomePage() {
       <div id="features" data-webild-section="FeaturesGlassSheen" data-webild-section-id="FeaturesGlassSheen-1" data-section="features">
         <FeaturesGlassSheen
           tag="Services"
-          title="Massage Treatments in Novi Sad"
+          title="Masažni tretmani prilagođeni vašem telu"
           titleDim="tailored for your body"
           description="Choose from five dedicated massage techniques designed for relaxation, muscle relief, and recovery."
           items={[
