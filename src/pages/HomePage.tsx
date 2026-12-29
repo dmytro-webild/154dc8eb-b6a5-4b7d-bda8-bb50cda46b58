@@ -85,8 +85,8 @@ export default function HomePage() {
           title="„Mirta” je salon za masažu u centru Novog Sada. Od ponedeljka do subote nudimo pet vrsta masaža. [DOPUNITI: priča o salonu]"
           items={[
             {
-              title: "Therapist Profile",
-              description: "[DOPUNITI: name, title and therapist photo]",
+              title: "Profil terapeuta",
+              description: "[DOPUNITI: ime, titula i fotografija terapeuta]",
               imageSrc: "https://img.b2bpic.net/free-photo/black-female-doctor-doing-her-job_52683-100397.jpg",
               imageAlt: "Black female doctor doing her job"
             },
