@@ -137,8 +137,8 @@ export default function HomePage() {
       <div id="faq" data-webild-section="FaqRippleAccordion" data-webild-section-id="FaqRippleAccordion-1" data-section="faq">
         <FaqRippleAccordion
           tag="Informacije"
-          title="Frequently Asked"
-          titleDim="Questions"
+          title="Često postavljana "
+          titleDim=" pitanja"
           description="Everything you need to know before visiting."
           primaryButton={{
             text: "Contact us",
