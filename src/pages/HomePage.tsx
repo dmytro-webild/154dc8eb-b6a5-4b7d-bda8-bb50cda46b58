@@ -63,7 +63,7 @@ export default function HomePage() {
               title: "Masaža vrućim kamenjem",
               description: "75 minuta tretmana glatkim, zagrejanim kamenjem u kombinaciji sa sporim pokretima, za duboku, umirujuću toplotu.",
               href: "#contact",
-              linkText: "Book now",
+              linkText: "Rezerviši odmah ",
               imageSrc: "https://img.b2bpic.net/free-photo/female-with-massage-stones-her-back_329181-18798.jpg",
               imageAlt: "Female with massage stones on her back"
             },
