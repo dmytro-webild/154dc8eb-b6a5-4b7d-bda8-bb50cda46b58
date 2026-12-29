@@ -66,7 +66,7 @@ export default function Layout() {
               ]
             },
             {
-              title: "Contact",
+              title: "Kontakt",
               links: [
                 {
                   text: "Primer ulice 1, Novi Sad",
