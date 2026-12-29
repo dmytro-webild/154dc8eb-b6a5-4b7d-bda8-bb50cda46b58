@@ -150,7 +150,7 @@ export default function HomePage() {
               description: "Ništa posebno. Peškiri i ulje vas čekaju u salonu."
             },
             {
-              title: "When should I arrive?",
+              title: "Kada treba da stignem?",
               description: "Ten minutes before your appointment, to ensure the massage starts on time."
             },
             {
