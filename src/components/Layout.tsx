@@ -38,7 +38,7 @@ export default function Layout() {
           brand="Mirta"
           titleMuted="Salon za masažu u centru"
           title="Novog Sada"
-          note="Relax, sports, and back massage in the center of Novi Sad. Schedule your appointment by phone or through our form."
+          note="Opuštajuća, sportska i masaža leđa u centru Novog Sada. Zakažite svoj termin putem telefona ili putem našeg formulara."
           primaryButton={{
             text: "Zakažite termin",
             href: "#contact"
