@@ -53,7 +53,7 @@ export default function HomePage() {
             },
             {
               title: "Sports Massage",
-              description: "60 minutes of firm deep pressure tailored for active individuals and regular workout routines.",
+              description: "60 minuta snažnog, dubinskog pritiska, prilagođenog aktivnim pojedincima i onima koji redovno vežbaju.",
               href: "#contact",
               linkText: "Book now",
               imageSrc: "https://img.b2bpic.net/free-photo/top-view-man-massaging-patient_23-2150649805.jpg",
