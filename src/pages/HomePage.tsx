@@ -146,8 +146,8 @@ export default function HomePage() {
           }}
           items={[
             {
-              title: "What should I bring?",
-              description: "Nothing special. Towels and oil await you in the salon."
+              title: "Šta bih trebao da ponesem?",
+              description: "Ništa posebno. Peškiri i ulje vas čekaju u salonu."
             },
             {
               title: "When should I arrive?",
