@@ -47,7 +47,7 @@ export default function HomePage() {
               title: "Back and Neck Massage",
               description: "30 minutes focused on relieving tension built up from sitting at a desk or driving.",
               href: "#contact",
-              linkText: "Reservi ",
+              linkText: "Rezerviši odmah  ",
               imageSrc: "https://img.b2bpic.net/free-photo/female-osteopathist-treating-patient-indoors_23-2148776271.jpg",
               imageAlt: "Female osteopathist treating a patient indoors"
             },
