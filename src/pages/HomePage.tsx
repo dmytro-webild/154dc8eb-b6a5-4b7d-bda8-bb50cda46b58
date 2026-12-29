@@ -114,7 +114,7 @@ export default function HomePage() {
           items={[
             {
               quote: "Mesto za stvaran utisak klijenta.",
-              name: "Leah Henderson",
+              name: "Dijana Novković",
               role: "Regular client",
               imageSrc: "https://img.b2bpic.net/free-photo/expressive-young-lady-posing-studio_176474-80340.jpg"
             },
