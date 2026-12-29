@@ -68,10 +68,10 @@ export default function HomePage() {
               imageAlt: "Female with massage stones on her back"
             },
             {
-              title: "Couples Massage",
-              description: "60 minutes of side-by-side treatment for two people sharing the same peaceful session.",
+              title: "Masaža za parove",
+              description: "60-minutni tretman za dvoje, koji se izvodi uporedo, u okviru zajedničke, mirne seanse.",
               href: "#contact",
-              linkText: "Book now",
+              linkText: "Rezerviši odmah ",
               imageSrc: "https://img.b2bpic.net/free-photo/person-enjoying-spa-session_23-2151916532.jpg",
               imageAlt: "Person enjoying a spa session"
             }
