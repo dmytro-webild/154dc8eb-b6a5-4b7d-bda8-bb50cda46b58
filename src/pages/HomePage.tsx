@@ -136,7 +136,7 @@ export default function HomePage() {
 
       <div id="faq" data-webild-section="FaqRippleAccordion" data-webild-section-id="FaqRippleAccordion-1" data-section="faq">
         <FaqRippleAccordion
-          tag="Info"
+          tag="Informacije"
           title="Frequently Asked"
           titleDim="Questions"
           description="Everything you need to know before visiting."
