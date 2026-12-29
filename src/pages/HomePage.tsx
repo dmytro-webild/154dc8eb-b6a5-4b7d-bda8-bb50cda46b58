@@ -39,7 +39,7 @@ export default function HomePage() {
               title: "Opuštajuća masaža",
               description: "60 minuta blagih pokreta po celom telu, osmišljenih da ublaže napetost i uvedu vas u svet profesionalnih tretmana.",
               href: "#contact",
-              linkText: "Book now",
+              linkText: "Reserviši odmah ",
               imageSrc: "https://img.b2bpic.net/free-photo/physiotherapist-giving-massage-her-patient-clinic_23-2149115649.jpg",
               imageAlt: "Physiotherapist giving a massage to her patient at the clinic"
             },
