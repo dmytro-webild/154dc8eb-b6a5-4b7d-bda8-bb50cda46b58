@@ -91,8 +91,8 @@ export default function HomePage() {
               imageAlt: "Black female doctor doing her job"
             },
             {
-              title: "Central Location",
-              description: "Located at Primer ulice 1 in the center of Novi Sad.",
+              title: "Centralna lokacija",
+              description: "Nalazi se na adresi Primer ulice 1, u centru Novog Sada.",
               imageSrc: "https://img.b2bpic.net/free-photo/tranquil-pool-oasis-meditation-space_23-2151935119.jpg",
               imageAlt: "Tranquil pool oasis meditation space"
             },
