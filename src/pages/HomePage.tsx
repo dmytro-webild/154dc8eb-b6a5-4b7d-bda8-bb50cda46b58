@@ -154,7 +154,7 @@ export default function HomePage() {
               description: "Deset minuta pre vašeg termina, kako bi se osiguralo da masaža počne na vreme."
             },
             {
-              title: "How to cancel an appointment?",
+              title: "Kako otkazati termin?",
               description: "Call us at 060/123-4567 as soon as you know you cannot make it."
             },
             {
