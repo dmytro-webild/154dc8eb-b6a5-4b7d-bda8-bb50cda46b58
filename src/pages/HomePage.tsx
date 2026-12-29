@@ -39,7 +39,7 @@ export default function HomePage() {
               title: "Opuštajuća masaža",
               description: "60 minuta blagih pokreta po celom telu, osmišljenih da ublaže napetost i uvedu vas u svet profesionalnih tretmana.",
               href: "#contact",
-              linkText: "Reserviši odmah ",
+              linkText: "Rezerviši odmah ",
               imageSrc: "https://img.b2bpic.net/free-photo/physiotherapist-giving-massage-her-patient-clinic_23-2149115649.jpg",
               imageAlt: "Physiotherapist giving a massage to her patient at the clinic"
             },
@@ -47,7 +47,7 @@ export default function HomePage() {
               title: "Back and Neck Massage",
               description: "30 minutes focused on relieving tension built up from sitting at a desk or driving.",
               href: "#contact",
-              linkText: "Book now",
+              linkText: "Reservi ",
               imageSrc: "https://img.b2bpic.net/free-photo/female-osteopathist-treating-patient-indoors_23-2148776271.jpg",
               imageAlt: "Female osteopathist treating a patient indoors"
             },
