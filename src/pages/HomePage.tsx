@@ -155,7 +155,7 @@ export default function HomePage() {
             },
             {
               title: "Kako otkazati termin?",
-              description: "Call us at 060/123-4567 as soon as you know you cannot make it."
+              description: "Pozovite nas na 060/123-4567 čim saznate da nećete moći da dođete."
             },
             {
               title: "What should I tell the therapist?",
