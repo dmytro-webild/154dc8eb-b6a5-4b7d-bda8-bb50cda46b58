@@ -110,7 +110,7 @@ export default function HomePage() {
         <TestimonialRingQuotes
           tag="Utisci"
           title="What clients say"
-          titleDim="about Mirta massage salon"
+          titleDim="o salonu za masažu „Mirta”"
           items={[
             {
               quote: "Mesto za stvaran utisak klijenta.",
