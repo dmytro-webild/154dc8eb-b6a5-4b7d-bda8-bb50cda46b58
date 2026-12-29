@@ -32,7 +32,7 @@ export default function HomePage() {
         <FeaturesGlassSheen
           tag="Services"
           title="Masažni tretmani prilagođeni vašem telu"
-          titleDim="tailored for your body"
+          titleDim=""
           description="Choose from five dedicated massage techniques designed for relaxation, muscle relief, and recovery."
           items={[
             {
