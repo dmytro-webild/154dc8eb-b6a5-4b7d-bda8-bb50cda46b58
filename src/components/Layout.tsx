@@ -77,7 +77,7 @@ export default function Layout() {
                   href: "tel:+38121000000"
                 },
                 {
-                  text: "Monday–Saturday: 10–21 h",
+                  text: "Ponedeljak - Petak: 07-21h",
                   href: "#contact"
                 }
               ]
