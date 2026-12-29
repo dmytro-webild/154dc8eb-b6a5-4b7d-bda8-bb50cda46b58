@@ -151,7 +151,7 @@ export default function HomePage() {
             },
             {
               title: "Kada bih trebao da dođem na termin?",
-              description: "Ten minutes before your appointment, to ensure the massage starts on time."
+              description: "Deset minuta pre vašeg termina, kako bi se osiguralo da masaža počne na vreme."
             },
             {
               title: "How to cancel an appointment?",
