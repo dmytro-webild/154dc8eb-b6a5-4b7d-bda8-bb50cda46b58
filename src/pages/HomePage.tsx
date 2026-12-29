@@ -30,7 +30,7 @@ export default function HomePage() {
 
       <div id="features" data-webild-section="FeaturesGlassSheen" data-webild-section-id="FeaturesGlassSheen-1" data-section="features">
         <FeaturesGlassSheen
-          tag="Services"
+          tag="Usluge"
           title="Masažni tretmani prilagođeni vašem telu"
           titleDim=""
           description="Izaberite neku od pet specijalizovanih tehnika masaže, osmišljenih za opuštanje, rasterećenje mišića i oporavak."
