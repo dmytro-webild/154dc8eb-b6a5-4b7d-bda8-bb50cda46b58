@@ -115,7 +115,7 @@ export default function HomePage() {
             {
               quote: "Mesto za stvaran utisak klijenta.",
               name: "Dijana Novković",
-              role: "Regular client",
+              role: "Regularni klijent",
               imageSrc: "https://img.b2bpic.net/free-photo/expressive-young-lady-posing-studio_176474-80340.jpg"
             },
             {
