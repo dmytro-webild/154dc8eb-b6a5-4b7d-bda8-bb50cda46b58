@@ -1,57 +1,121 @@
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import CardShine, { CardReveal, HaloRings } from "@/components/kit/CardShine";
 import { introSignal } from "@/components/kit/introSignal";
+import { CALL_CONFIRM_HREF, CALL_CONFIRM_NUMBER } from "@/components/kit/callConfirmContext";
 
-const SECTIONS = [
+type PolicySection = {
+  title: string;
+  body: { key: string; content: ReactNode }[];
+};
+
+const SECTIONS: PolicySection[] = [
   {
     title: "1. Rukovalac podacima",
     body: [
-      "Ovaj sajt predstavlja salon za masažu „Mirta” na adresi Primer ulice 1, Novi Sad.",
-      "Naziv privrednog subjekta / preduzetnika: [DOPUNITI: naziv firme].",
-      "PIB: [DOPUNITI: PIB] · Matični broj: [DOPUNITI: matični broj].",
-      "Kontakt za pitanja o zaštiti podataka: [DOPUNITI: email adresa vlasnika] · [UNETI STVARNI BROJ VLASNIKA].",
+      {
+        key: "address",
+        content: "Ovaj sajt predstavlja salon za masažu „Mirta” na adresi Primer ulice 1, Novi Sad.",
+      },
+      {
+        key: "entity",
+        content: "Naziv privrednog subjekta / preduzetnika: [DOPUNITI: naziv firme].",
+      },
+      {
+        key: "tax-ids",
+        content: "PIB: [DOPUNITI: PIB] · Matični broj: [DOPUNITI: matični broj].",
+      },
+      {
+        key: "contact",
+        content: (
+          <>
+            Kontakt za pitanja o zaštiti podataka: [DOPUNITI: email adresa vlasnika] ·{" "}
+            <a
+              href={CALL_CONFIRM_HREF}
+              className="btn-link pb-0 tabular-nums text-foreground/90 hover:text-foreground"
+            >
+              {CALL_CONFIRM_NUMBER}
+            </a>
+            .
+          </>
+        ),
+      },
     ],
   },
   {
     title: "2. Koje podatke prikupljamo",
     body: [
-      "Prilikom slanja upita putem forme za rezervacije ili poručivanje poklon vaučera, mogu se prikupljati sledeći podaci koje dobrovoljno unesete: ime i prezime, broj telefona, izabrana vrsta masaže ili poklon vaučer, željeni datum i vreme termina.",
-      "Tehnički podaci potrebni za zaštitu forme od neželjene pošte (vreme popunjavanja i stranica sa koje je upit poslat) obrađuju se isključivo radi bezbednog rada sajta.",
+      {
+        key: "form-data",
+        content:
+          "Prilikom slanja upita putem forme za rezervacije ili poručivanje poklon vaučera, mogu se prikupljati sledeći podaci koje dobrovoljno unesete: ime i prezime, broj telefona, izabrana vrsta masaže ili poklon vaučer, željeni datum i vreme termina.",
+      },
+      {
+        key: "technical-data",
+        content:
+          "Tehnički podaci potrebni za zaštitu forme od neželjene pošte (vreme popunjavanja i stranica sa koje je upit poslat) obrađuju se isključivo radi bezbednog rada sajta.",
+      },
     ],
   },
   {
     title: "3. Svrha obrade podataka",
     body: [
-      "Vaši podaci koriste se isključivo radi obrade Vašeg zahteva za rezervaciju termina ili poručivanje poklon vaučera, kao i radi povratnog kontakta telefonom ili porukom radi potvrde termina.",
-      "Podatke ne prodajemo niti ustupamo trećim licima u marketinške svrhe.",
+      {
+        key: "purpose-booking",
+        content:
+          "Vaši podaci koriste se isključivo radi obrade Vašeg zahteva za rezervaciju termina ili poručivanje poklon vaučera, kao i radi povratnog kontakta telefonom ili porukom radi potvrde termina.",
+      },
+      {
+        key: "purpose-no-sharing",
+        content: "Podatke ne prodajemo niti ustupamo trećim licima u marketinške svrhe.",
+      },
     ],
   },
   {
     title: "4. Čuvanje podataka",
     body: [
-      "Podaci se čuvaju onoliko dugo koliko je potrebno da bi se obradila rezervacija, izvršila usluga ili ispunile zakonske obaveze. [DOPUNITI: tačan rok čuvanja podataka ukoliko je definisan internim pravilnikom].",
+      {
+        key: "retention",
+        content:
+          "Podaci se čuvaju onoliko dugo koliko je potrebno da bi se obradila rezervacija, izvršila usluga ili ispunile zakonske obaveze. [DOPUNITI: tačan rok čuvanja podataka ukoliko je definisan internim pravilnikom].",
+      },
     ],
   },
   {
     title: "5. Vaša prava",
     body: [
-      "U skladu sa Zakonom o zaštiti podataka o ličnosti, imate pravo da zatražite pristup svojim podacima, ispravku netačnih podataka, brisanje podataka ili ograničenje obrade.",
-      "Za ostvarivanje ovih prava obratite nam se putem kontakt podataka navedenih na početku ove stranice.",
+      {
+        key: "rights-law",
+        content:
+          "U skladu sa Zakonom o zaštiti podataka o ličnosti, imate pravo da zatražite pristup svojim podacima, ispravku netačnih podataka, brisanje podataka ili ograničenje obrade.",
+      },
+      {
+        key: "rights-contact",
+        content:
+          "Za ostvarivanje ovih prava obratite nam se putem kontakt podataka navedenih na početku ove stranice.",
+      },
     ],
   },
   {
     title: "6. Google mapa i eksterni sadržaji",
     body: [
-      "Na sajtu je ugrađena Google mapa radi lakšeg pronalaženja adrese salona. Prilikom učitavanja ugrađene mape mogu se primeniti uslovi i politika privatnosti servisa Google.",
+      {
+        key: "google-maps",
+        content:
+          "Na sajtu je ugrađena Google mapa radi lakšeg pronalaženja adrese salona. Prilikom učitavanja ugrađene mape mogu se primeniti uslovi i politika privatnosti servisa Google.",
+      },
     ],
   },
   {
     title: "7. Izmene politike privatnosti",
     body: [
-      "Ova politika privatnosti može biti povremeno ažurirana kada se promene uslovi rada sajta ili dopune podaci o salonu. Poslednje ažuriranje: [DOPUNITI: datum poslednje izmene].",
+      {
+        key: "changes",
+        content:
+          "Ova politika privatnosti može biti povremeno ažurirana kada se promene uslovi rada sajta ili dopune podaci o salonu. Poslednje ažuriranje: [DOPUNITI: datum poslednje izmene].",
+      },
     ],
   },
 ];
@@ -119,7 +183,7 @@ export default function PrivacyPolicyPage() {
                 </h2>
                 <div className="flex flex-col gap-3 text-[length:var(--text-body)] leading-[1.55] text-muted-foreground">
                   {section.body.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
+                    <p key={paragraph.key}>{paragraph.content}</p>
                   ))}
                 </div>
               </div>
