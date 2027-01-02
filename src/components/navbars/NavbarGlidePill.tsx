@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import DotArrowButton from "@/components/kit/DotArrowButton";
 import { introSignal } from "@/components/kit/introSignal";
@@ -33,6 +34,8 @@ export default function NavbarGlidePill({
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const reduce = useReducedMotion();
+  const { pathname } = useLocation();
+  const resolveHref = (href: string) => (href.startsWith("#") && pathname !== "/" ? `/${href}` : href);
   const panelRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLDivElement>(null);
   useMenuDialog(open, panelRef, () => setOpen(false));
@@ -61,7 +64,7 @@ export default function NavbarGlidePill({
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-full bg-[linear-gradient(180deg,color-mix(in_srgb,var(--background)_55%,transparent),transparent)]" />
       <div ref={panelRef} className="relative mx-auto w-[var(--container)]">
         <div className="grid grid-cols-[1fr_auto] items-center gap-4 py-4 min-[94.5rem]:grid-cols-[1fr_auto_1fr]">
-          <motion.a {...rise(0)} href="#home" className="flex items-center gap-2.5 justify-self-start text-[length:var(--text-body-lg)] font-medium tracking-[-0.02em]">
+          <motion.a {...rise(0)} href={resolveHref("#home")} className="flex items-center gap-2.5 justify-self-start text-[length:var(--text-body-lg)] font-medium tracking-[-0.02em]">
             {logoSrc ? (
               <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[1.75rem] w-auto max-w-[9rem] object-contain" />
             ) : (
@@ -87,7 +90,7 @@ export default function NavbarGlidePill({
             {navItems.map((item) => (
               <a
                 key={item.href + item.name}
-                href={item.href}
+                href={resolveHref(item.href)}
                 onPointerEnter={(e) => glide(e.currentTarget)}
                 onFocus={(e) => glide(e.currentTarget)}
                 onBlur={hidePill}
@@ -98,8 +101,8 @@ export default function NavbarGlidePill({
             ))}
           </motion.nav>
           <motion.div {...rise(2)} className="flex items-center gap-3 justify-self-end">
-            {secondaryButton && <DotArrowButton text={secondaryButton.text} href={secondaryButton.href} variant="secondary" className="hidden min-[94.5rem]:inline-flex" />}
-            {primaryButton && <DotArrowButton text={primaryButton.text} href={primaryButton.href} className="hidden lg:inline-flex" />}
+            {secondaryButton && <DotArrowButton text={secondaryButton.text} href={resolveHref(secondaryButton.href)} variant="secondary" className="hidden min-[94.5rem]:inline-flex" />}
+            {primaryButton && <DotArrowButton text={primaryButton.text} href={resolveHref(primaryButton.href)} className="hidden lg:inline-flex" />}
             <button
               type="button"
               aria-label={open ? "Zatvori meni" : "Otvori meni"}
@@ -116,14 +119,14 @@ export default function NavbarGlidePill({
           <div className="overflow-hidden">
             <nav aria-label="Mobilna navigacija" className="kit-card flex flex-col p-[1.375rem] lg:p-[1.125rem]">
               {navItems.map((item) => (
-                <a key={item.href + item.name} href={item.href} onClick={() => setOpen(false)} className="border-b border-border py-3.5 text-[length:var(--text-h3)] tracking-[-0.035em] lg:py-3 lg:text-[length:var(--text-body-lg)] lg:tracking-[-0.02em]">
+                <a key={item.href + item.name} href={resolveHref(item.href)} onClick={() => setOpen(false)} className="border-b border-border py-3.5 text-[length:var(--text-h3)] tracking-[-0.035em] lg:py-3 lg:text-[length:var(--text-body-lg)] lg:tracking-[-0.02em]">
                   {item.name}
                 </a>
               ))}
               {(secondaryButton || primaryButton) && (
                 <div className={`mt-5 flex gap-3 ${secondaryButton ? "" : "lg:hidden"}`}>
-                  {secondaryButton && <DotArrowButton text={secondaryButton.text} href={secondaryButton.href} variant="secondary" onClick={() => setOpen(false)} className="flex-1" />}
-                  {primaryButton && <DotArrowButton text={primaryButton.text} href={primaryButton.href} onClick={() => setOpen(false)} className="flex-1 lg:hidden" />}
+                  {secondaryButton && <DotArrowButton text={secondaryButton.text} href={resolveHref(secondaryButton.href)} variant="secondary" onClick={() => setOpen(false)} className="flex-1" />}
+                  {primaryButton && <DotArrowButton text={primaryButton.text} href={resolveHref(primaryButton.href)} onClick={() => setOpen(false)} className="flex-1 lg:hidden" />}
                 </div>
               )}
             </nav>

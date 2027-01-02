@@ -11,7 +11,7 @@ import Media from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Review = { quote: string; name: string; role?: string; imageSrc?: string; imageAlt?: string };
+type Review = { quote: string; name?: string; role?: string; imageSrc?: string; imageAlt?: string };
 
 type TestimonialRingQuotesProps = {
   tag?: string;
@@ -22,8 +22,6 @@ type TestimonialRingQuotesProps = {
   className?: string;
 };
 
-const photo = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&w=400`;
-
 const Arrow = ({ flip }: { flip?: boolean }) => (
   <svg viewBox="0 0 10 10" aria-hidden="true" className={cn("size-3", flip && "rotate-180")}>
     <path d="M2 5h6M5.5 2.5 8 5 5.5 7.5" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -31,16 +29,10 @@ const Arrow = ({ flip }: { flip?: boolean }) => (
 );
 
 const TestimonialRingQuotes = ({
-  tag = "Reviews",
-  title = "People who switched",
-  titleDim = "and never looked back",
-  items = [
-    { quote: "I opened an account on the train and paid for lunch with the card before I got off. That is the whole review.", name: "Grace Tan", role: "Designer, Singapore", imageSrc: photo(15780884) },
-    { quote: "Spending abroad used to mean a nasty surprise a month later. Now I see the real rate before I tap.", name: "Elena Marsh", role: "Travels for work", imageSrc: photo(8790862) },
-    { quote: "The saving spaces finally got me to put money aside. Watching the interest land every morning helps.", name: "Marcus Bell", role: "Teacher, Leeds", imageSrc: photo(36510739) },
-    { quote: "Lost my card at a festival, froze it in two taps, found it in my jacket, unfroze it. No phone call.", name: "Ana Silva", role: "Student, Porto", imageSrc: photo(38197025) },
-    { quote: "Splitting rent with three flatmates used to take a spreadsheet. Now it is one shared space.", name: "Pedro Vidal", role: "Engineer, Madrid", imageSrc: photo(18232479) },
-  ],
+  tag = "Utisci",
+  title = "Šta klijenti kažu",
+  titleDim = "o salonu za masažu „Mirta”",
+  items = [],
   ariaLabel,
   className,
 }: TestimonialRingQuotesProps) => {
@@ -105,6 +97,8 @@ const TestimonialRingQuotes = ({
 
   if (!items.length) return null;
 
+  const isSingle = items.length === 1;
+
   return (
     <section ref={sectionRef} aria-label={ariaLabel ?? title} className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground", className)}>
       <div className="mx-auto w-[var(--container)]">
@@ -120,51 +114,71 @@ const TestimonialRingQuotes = ({
               {titleDim && <div className="text-foreground/50">{titleDim}</div>}
             </BlurReveal>
           </div>
-          <div className="flex gap-2">
-            <button type="button" aria-label="Previous review" disabled={!canPrev} onClick={() => emblaApi?.scrollPrev()} className="btn-secondary !size-11 !p-0 disabled:opacity-40">
-              <Arrow flip />
-            </button>
-            <button type="button" aria-label="Next review" disabled={!canNext} onClick={() => emblaApi?.scrollNext()} className="btn-secondary !size-11 !p-0 disabled:opacity-40">
-              <Arrow />
-            </button>
-          </div>
+          {!isSingle && (
+            <div className="flex gap-2">
+              <button type="button" aria-label="Prethodni utisak" disabled={!canPrev} onClick={() => emblaApi?.scrollPrev()} className="btn-secondary !size-11 !p-0 disabled:opacity-40">
+                <Arrow flip />
+              </button>
+              <button type="button" aria-label="Sledeći utisak" disabled={!canNext} onClick={() => emblaApi?.scrollNext()} className="btn-secondary !size-11 !p-0 disabled:opacity-40">
+                <Arrow />
+              </button>
+            </div>
+          )}
         </div>
         <motion.div initial={reduce ? false : "hidden"} whileInView="show" viewport={{ once: true, margin: "0px 0px -8% 0px" }} className="mt-[clamp(2rem,4vw,3.5rem)]">
-          <div ref={emblaRef} className="overflow-hidden">
-            <div className="-ml-4 flex touch-pan-y lg:-ml-6">
-              {items.map((item, index) => (
-                <div key={index} className="min-w-0 shrink-0 grow-0 basis-[86%] pl-4 md:basis-1/2 lg:basis-1/3 lg:pl-6">
-                  <div ref={(node) => { slides.current[index] = node; }} className="h-full origin-bottom will-change-transform">
-                    <motion.article
-                      variants={{
-                        hidden: { opacity: 0, scale: 0.92, rotateX: 16, y: 48 },
-                        show: { opacity: 1, scale: 1, rotateX: 0, y: 0, transition: { duration: kit.slow, ease: kit.ease, delay: Math.min(index, 4) * 0.09 } },
-                      }}
-                      style={{ transformPerspective: 1200, transformOrigin: "50% 100%" }}
-                      className="kit-card relative flex h-full select-none flex-col gap-6 overflow-hidden p-6 lg:gap-8 lg:p-8"
-                    >
-                      <CardShine />
-                      <svg viewBox="0 0 24 18" aria-hidden="true" className="h-4 w-5 text-foreground/50">
-                        <path d="M0 18V10Q0 2 9 0v4Q4 5 4 10h5v8Zm15 0V10q0-8 9-10v4q-5 1-5 6h5v8Z" fill="currentColor" />
-                      </svg>
-                      <p className="text-balance text-[length:var(--text-body-lg)] leading-[1.4]">{item.quote}</p>
-                      <div className="mt-auto flex items-center gap-4 border-t border-border pt-6">
-                        {item.imageSrc && (
-                          <div className="relative size-12 shrink-0 overflow-hidden rounded-full">
-                            <Media src={item.imageSrc} alt={item.imageAlt ?? item.name} loading="lazy" decoding="async" draggable={false} className="size-full object-cover" />
+          {isSingle ? (
+            <motion.article
+              variants={{
+                hidden: { opacity: 0, scale: 0.96, y: 24 },
+                show: { opacity: 1, scale: 1, y: 0, transition: { duration: kit.slow, ease: kit.ease } },
+              }}
+              className="kit-card relative flex max-w-[42rem] flex-col gap-6 overflow-hidden p-8 lg:p-10"
+            >
+              <CardShine />
+              <svg viewBox="0 0 24 18" aria-hidden="true" className="h-4 w-5 text-foreground/45">
+                <path d="M0 18V10Q0 2 9 0v4Q4 5 4 10h5v8Zm15 0V10q0-8 9-10v4q-5 1-5 6h5v8Z" fill="currentColor" />
+              </svg>
+              <p className="text-balance text-[length:var(--text-body-lg)] leading-[1.5] text-muted-foreground">{items[0].quote}</p>
+            </motion.article>
+          ) : (
+            <div ref={emblaRef} className="overflow-hidden">
+              <div className="-ml-4 flex touch-pan-y lg:-ml-6">
+                {items.map((item, index) => (
+                  <div key={`${item.quote}-${item.name ?? index}`} className="min-w-0 shrink-0 grow-0 basis-[86%] pl-4 md:basis-1/2 lg:basis-1/3 lg:pl-6">
+                    <div ref={(node) => { slides.current[index] = node; }} className="h-full origin-bottom will-change-transform">
+                      <motion.article
+                        variants={{
+                          hidden: { opacity: 0, scale: 0.92, rotateX: 16, y: 48 },
+                          show: { opacity: 1, scale: 1, rotateX: 0, y: 0, transition: { duration: kit.slow, ease: kit.ease, delay: Math.min(index, 4) * 0.09 } },
+                        }}
+                        style={{ transformPerspective: 1200, transformOrigin: "50% 100%" }}
+                        className="kit-card relative flex h-full select-none flex-col gap-6 overflow-hidden p-6 lg:gap-8 lg:p-8"
+                      >
+                        <CardShine />
+                        <svg viewBox="0 0 24 18" aria-hidden="true" className="h-4 w-5 text-foreground/50">
+                          <path d="M0 18V10Q0 2 9 0v4Q4 5 4 10h5v8Zm15 0V10q0-8 9-10v4q-5 1-5 6h5v8Z" fill="currentColor" />
+                        </svg>
+                        <p className="text-balance text-[length:var(--text-body-lg)] leading-[1.4]">{item.quote}</p>
+                        {(item.imageSrc || item.name || item.role) && (
+                          <div className="mt-auto flex items-center gap-4 border-t border-border pt-6">
+                            {item.imageSrc && (
+                              <div className="relative size-12 shrink-0 overflow-hidden rounded-full">
+                                <Media src={item.imageSrc} alt={item.imageAlt ?? item.name ?? ""} loading="lazy" decoding="async" draggable={false} className="size-full object-cover" />
+                              </div>
+                            )}
+                            <div className="flex min-w-0 flex-col gap-0.5">
+                              {item.name && <p className="text-[length:var(--text-body)] [overflow-wrap:anywhere]">{item.name}</p>}
+                              {item.role && <p className="text-[length:var(--text-small)] text-muted-foreground">{item.role}</p>}
+                            </div>
                           </div>
                         )}
-                        <div className="flex min-w-0 flex-col gap-0.5">
-                          <p className="text-[length:var(--text-body)] [overflow-wrap:anywhere]">{item.name}</p>
-                          {item.role && <p className="text-[length:var(--text-small)] text-muted-foreground">{item.role}</p>}
-                        </div>
-                      </div>
-                    </motion.article>
+                      </motion.article>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </motion.div>
       </div>
     </section>
