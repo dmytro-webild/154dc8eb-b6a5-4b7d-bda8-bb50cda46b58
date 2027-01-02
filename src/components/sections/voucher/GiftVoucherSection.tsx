@@ -28,8 +28,8 @@ export default function GiftVoucherSection({
   description = "Iznenadite dragu osobu vaučerom za masažu po izboru u salonu „Mirta”. Pošaljite upit putem forme za rezervacije, a mi ćemo Vas kontaktirati radi dogovora i preuzimanja.",
   buttonText = "Poručite poklon vaučer",
   buttonHref = "#contact",
-  imageSrc = "photo://minimal luxury spa gift voucher linen ribbon dark green eucalyptus",
-  imageAlt = "Poklon vaučer salona za masažu Mirta",
+  imageSrc = "https://img.b2bpic.net/free-photo/flat-lay-arrangement-beautiful-wrapped-gifts_23-2148343807.jpg",
+  imageAlt = "minimal luxury spa gift voucher linen ribbon dark",
   onOrderVoucher,
   className,
 }: GiftVoucherSectionProps) {
