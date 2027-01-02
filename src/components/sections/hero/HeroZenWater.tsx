@@ -5,6 +5,7 @@ import { Reflector } from "three/examples/jsm/objects/Reflector.js";
 import BlurReveal from "@/components/kit/BlurReveal";
 import DotArrowButton from "@/components/kit/DotArrowButton";
 import { introSignal } from "@/components/kit/introSignal";
+import { CALL_CONFIRM_HREF } from "@/components/kit/callConfirmContext";
 import { createRenderer, releaseRenderer } from "@/components/kit/webgl";
 import { sideOf, useCoverNext } from "@/components/kit/sectionNeighbour";
 import { buildSpaHeroScene } from "./spaHeroScene";
@@ -140,7 +141,7 @@ export default function HeroZenWater({
   titleMuted,
   description,
   primaryButton = { text: "Zakažite termin", href: "#contact" },
-  secondaryButton = { text: "Pozovite nas", href: "tel:+38121000000" },
+  secondaryButton = { text: "Pozovite nas", href: CALL_CONFIRM_HREF },
   className,
 }: HeroZenWaterProps) {
   const sectionRef = useRef<HTMLElement>(null);

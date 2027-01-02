@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { Clock } from "lucide-react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import CardShine, { CardReveal, HaloRings } from "@/components/kit/CardShine";
 import DepthTiltCard from "@/components/library/effects/DepthTiltCard";
@@ -9,7 +10,17 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-type Feature = { title: string; description?: string; href?: string; linkText?: string; imageSrc?: string; imageAlt?: string };
+export type Feature = {
+  title: string;
+  duration?: string;
+  price?: string;
+  serviceValue?: string;
+  description?: string;
+  href?: string;
+  linkText?: string;
+  imageSrc?: string;
+  imageAlt?: string;
+};
 
 type FeaturesGlassSheenProps = {
   tag?: string;
@@ -17,39 +28,73 @@ type FeaturesGlassSheenProps = {
   titleDim?: string;
   description?: string;
   items?: Feature[];
+  onSelectService?: (serviceValue: string) => void;
   ariaLabel?: string;
   className?: string;
 };
 
-const SheenCard = ({ item, index }: { item: Feature; index: number }) => (
+const SheenCard = ({
+  item,
+  index,
+  onSelectService,
+}: {
+  item: Feature;
+  index: number;
+  onSelectService?: (serviceValue: string) => void;
+}) => (
   <DepthTiltCard maxTilt={6} className="h-full">
     <CardReveal index={index % 3} className="h-full">
-      <div className={cn("kit-card relative flex h-full flex-col gap-8 overflow-hidden p-6 lg:p-8", item.imageSrc && "pt-1.5 lg:pt-1.5")}>
+      <div className={cn("kit-card relative flex h-full flex-col gap-6 overflow-hidden p-6 lg:gap-7 lg:p-8", item.imageSrc && "pt-1.5 lg:pt-1.5")}>
         <CardShine />
         {item.imageSrc && (
           <div className="relative -mx-[calc(1.5rem-0.375rem)] aspect-[16/10] overflow-hidden rounded-[calc(var(--radius-card)-0.375rem)] bg-deep lg:-mx-[calc(2rem-0.375rem)]">
             <Media src={item.imageSrc} alt={item.imageAlt ?? ""} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover opacity-75 saturate-[0.85]" />
           </div>
         )}
-        <div className="relative grid size-12 shrink-0 place-items-center">
-          <HaloRings
-            breathe={false}
-            delay={(index % 3) * 0.09 + 0.3}
-            rings={[
-              { inset: "0" },
-              { inset: "-0.4375rem", className: "text-border opacity-50" },
-            ]}
-            className="absolute inset-0"
-          />
-          <p aria-hidden="true" className="text-[length:var(--text-small)] tabular-nums text-muted-foreground">{pad(index + 1)}</p>
+        <div className="flex items-center justify-between gap-4">
+          <div className="relative grid size-12 shrink-0 place-items-center">
+            <HaloRings
+              breathe={false}
+              delay={(index % 3) * 0.09 + 0.3}
+              rings={[
+                { inset: "0" },
+                { inset: "-0.4375rem", className: "text-border opacity-50" },
+              ]}
+              className="absolute inset-0"
+            />
+            <p aria-hidden="true" className="text-[length:var(--text-small)] tabular-nums text-muted-foreground">{pad(index + 1)}</p>
+          </div>
+          {(item.duration || item.price) && (
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              {item.duration && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/60 px-3 py-1 text-[length:var(--text-label)] tabular-nums text-muted-foreground">
+                  <Clock aria-hidden="true" className="size-3.5 text-accent" />
+                  {item.duration}
+                </span>
+              )}
+              {item.price && (
+                <span className="inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-[length:var(--text-label)] font-medium tabular-nums text-foreground">
+                  {item.price}
+                </span>
+              )}
+            </div>
+          )}
         </div>
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-3">
           <h3 className="text-balance text-[length:var(--text-h3)] [overflow-wrap:anywhere]">{item.title}</h3>
-          {item.description && <p className="max-w-[22rem] text-balance text-[length:var(--text-body)] leading-[1.4] text-muted-foreground">{item.description}</p>}
+          {item.description && <p className="max-w-[24rem] text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">{item.description}</p>}
         </div>
         {item.href && (
-          <a href={item.href} className="btn-link mt-auto self-start">
-            {item.linkText ?? "Learn more"}
+          <a
+            href={item.href}
+            onClick={() => {
+              if (onSelectService && (item.serviceValue || item.title)) {
+                onSelectService(item.serviceValue ?? item.title);
+              }
+            }}
+            className="btn-link mt-auto self-start"
+          >
+            {item.linkText ?? "Rezervišite"}
             <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 fill-none stroke-current">
               <path d="M2 8h12M9 3l5 5-5 5" strokeWidth="1.5" />
             </svg>
@@ -61,18 +106,12 @@ const SheenCard = ({ item, index }: { item: Feature; index: number }) => (
 );
 
 const FeaturesGlassSheen = ({
-  tag = "Features",
-  title = "Everything in one app",
-  titleDim = "and nothing you do not need",
-  description = "Spend, save and send from one calm screen.",
-  items = [
-    { title: "Instant cards", description: "A virtual card the moment you sign up, ready for Apple Pay and Google Pay." },
-    { title: "Spaces for saving", description: "Split your money into goals that earn interest every day." },
-    { title: "Send in seconds", description: "Pay friends by phone number, free and instant, any time." },
-    { title: "Spend abroad", description: "Real exchange rates in 40 currencies, no markup at the till." },
-    { title: "Freeze in a tap", description: "Lost your card? Freeze it, then unfreeze when it turns up." },
-    { title: "Clear insights", description: "Every payment sorted by itself, with a weekly summary in plain words." },
-  ],
+  tag = "Usluge i cene",
+  title = "Masažni tretmani prilagođeni vašem telu",
+  titleDim = "",
+  description = "",
+  items = [],
+  onSelectService,
   ariaLabel,
   className,
 }: FeaturesGlassSheenProps) => (
@@ -98,7 +137,7 @@ const FeaturesGlassSheen = ({
       </div>
       <div className="mt-[clamp(2rem,4vw,3.5rem)] grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {items.map((item, index) => (
-          <SheenCard key={index} item={item} index={index} />
+          <SheenCard key={item.title} item={item} index={index} onSelectService={onSelectService} />
         ))}
       </div>
     </div>

@@ -1,6 +1,8 @@
+import { Link, useLocation } from "react-router-dom";
 import BlurReveal from "@/components/kit/BlurReveal";
 import DotArrowButton from "@/components/kit/DotArrowButton";
 import { HaloRings } from "@/components/kit/CardShine";
+import { CALL_CONFIRM_HREF, useCallConfirm } from "@/components/kit/callConfirmContext";
 
 type FooterRingHorizonProps = {
   brand?: string;
@@ -16,26 +18,50 @@ type FooterRingHorizonProps = {
 };
 
 export default function FooterRingHorizon({
-  brand = "Halo",
+  brand = "Mirta",
   logoSrc,
-  title = "from day one",
-  titleMuted = "Calm by design",
-  note = "Everything you need in one calm place, with nothing hiding in the fine print.",
-  primaryButton = { text: "Get started", href: "#" },
-  columns = [
-    { title: "Product", links: [{ text: "Features", href: "#" }, { text: "Plans", href: "#" }, { text: "Pricing", href: "#" }] },
-    { title: "Company", links: [{ text: "About", href: "#" }, { text: "Careers", href: "#" }, { text: "Press", href: "#" }] },
-    { title: "Help", links: [{ text: "Support", href: "#" }, { text: "Security", href: "#" }, { text: "Contact", href: "#" }] },
-  ],
-  copyright = "© 2026 Halo",
-  legal = [
-    { text: "Privacy", href: "#" },
-    { text: "Terms", href: "#" },
-  ],
+  title = "Novog Sada",
+  titleMuted = "Salon za masažu u centru",
+  note = "Relaks, sportska i masaža leđa u centru Novog Sada. Zakažite termin putem telefona ili našeg formulara.",
+  primaryButton = { text: "Zakažite termin", href: "#contact" },
+  columns = [],
+  copyright = "© 2026 Mirta",
+  legal = [],
   className,
 }: FooterRingHorizonProps) {
+  const { pathname } = useLocation();
+  const callConfirm = useCallConfirm();
+  const resolveHref = (href: string) => (href.startsWith("#") && pathname !== "/" ? `/${href}` : href);
+
+  const renderFooterLink = (link: { text: string; href: string }, linkClass: string) => {
+    if (link.href === CALL_CONFIRM_HREF && callConfirm) {
+      return (
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => callConfirm.openCallConfirm()}
+          className={`${linkClass} text-left`}
+        >
+          {link.text}
+        </button>
+      );
+    }
+    if (link.href.startsWith("/") && !link.href.startsWith("/#")) {
+      return (
+        <Link to={link.href} className={linkClass}>
+          {link.text}
+        </Link>
+      );
+    }
+    return (
+      <a href={resolveHref(link.href)} className={linkClass}>
+        {link.text}
+      </a>
+    );
+  };
+
   return (
-    <footer aria-label="Footer" className={`relative overflow-clip bg-background pb-8 pt-[var(--section-space)] text-foreground ${className ?? ""}`}>
+    <footer aria-label="Podnožje" className={`relative overflow-clip bg-background pb-8 pt-[var(--section-space)] text-foreground ${className ?? ""}`}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,#000_92%,transparent),linear-gradient(to_right,transparent,#000_14%,#000_86%,transparent)]">
         <HaloRings
           rings={[
@@ -51,11 +77,11 @@ export default function FooterRingHorizon({
             {titleMuted && <div className="text-foreground/50">{titleMuted}</div>}
             <div>{title}</div>
           </BlurReveal>
-          {primaryButton && <DotArrowButton text={primaryButton.text} href={primaryButton.href} className="w-full sm:w-auto sm:self-start lg:self-auto" />}
+          {primaryButton && <DotArrowButton text={primaryButton.text} href={resolveHref(primaryButton.href)} className="w-full sm:w-auto sm:self-start lg:self-auto" />}
         </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.6fr_repeat(3,1fr)]">
           <div className="col-span-2 grid content-start gap-4 lg:col-span-1">
-            <a href="#home" className="flex items-center gap-2.5 text-[length:var(--text-h3)] leading-none tracking-[-0.035em]">
+            <a href={resolveHref("#home")} className="flex items-center gap-2.5 text-[length:var(--text-h3)] leading-none tracking-[-0.035em]">
               {logoSrc ? (
                 <img src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-[2.25rem] w-auto max-w-[14rem] object-contain" />
               ) : (
@@ -75,9 +101,7 @@ export default function FooterRingHorizon({
               <ul className="grid gap-3">
                 {col.links.map((link) => (
                   <li key={link.text}>
-                    <a href={link.href} className="btn-link pb-0.5 text-[length:var(--text-body)] text-foreground/85 hover:text-foreground">
-                      {link.text}
-                    </a>
+                    {renderFooterLink(link, "btn-link pb-0.5 text-[length:var(--text-body)] text-foreground/85 hover:text-foreground")}
                   </li>
                 ))}
               </ul>
@@ -89,9 +113,9 @@ export default function FooterRingHorizon({
           {legal.length > 0 && (
             <div className="flex flex-wrap gap-5">
               {legal.map((link) => (
-                <a key={link.text} href={link.href} className="transition-colors duration-300 hover:text-foreground">
-                  {link.text}
-                </a>
+                <div key={link.text}>
+                  {renderFooterLink(link, "transition-colors duration-300 hover:text-foreground")}
+                </div>
               ))}
             </div>
           )}

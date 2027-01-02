@@ -17,6 +17,7 @@ import { useKitMotion } from "@/components/kit/kitMotion";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import {
   CALL_CONFIRM_HREF,
+  CALL_CONFIRM_IS_CONFIGURED,
   CALL_CONFIRM_NUMBER,
   CallConfirmContext,
 } from "@/components/kit/callConfirmContext";
@@ -124,8 +125,8 @@ function CallConfirmModal({ open, onClose, onConfirmClick }: CallConfirmModalPro
                 </p>
               </div>
 
-              <div className="flex items-center justify-center rounded-[var(--radius-button)] border border-border bg-background/70 px-5 py-4">
-                <p className="font-sans text-[length:var(--text-h3)] font-medium leading-none tracking-[-0.02em] tabular-nums text-foreground">
+              <div className="flex items-center justify-center rounded-[var(--radius-button)] border border-border bg-background/70 px-5 py-4 text-center">
+                <p className="font-sans text-[length:var(--text-body-lg)] font-medium leading-snug tracking-[-0.01em] tabular-nums text-foreground">
                   {CALL_CONFIRM_NUMBER}
                 </p>
               </div>
@@ -138,14 +139,24 @@ function CallConfirmModal({ open, onClose, onConfirmClick }: CallConfirmModalPro
                 >
                   <span className="btn-label">Otkaži</span>
                 </button>
-                <a
-                  href={CALL_CONFIRM_HREF}
-                  onClick={onConfirmClick}
-                  className="btn-primary w-full flex-1 px-4"
-                >
-                  <Phone aria-hidden="true" className="size-4 shrink-0" />
-                  <span className="btn-label">Pozovi salon</span>
-                </a>
+                {CALL_CONFIRM_IS_CONFIGURED ? (
+                  <a
+                    href={CALL_CONFIRM_HREF}
+                    onClick={onConfirmClick}
+                    className="btn-primary w-full flex-1 px-4"
+                  >
+                    <Phone aria-hidden="true" className="size-4 shrink-0" />
+                    <span className="btn-label">Pozovi salon</span>
+                  </a>
+                ) : (
+                  <a
+                    href="/#contact"
+                    onClick={onClose}
+                    className="btn-primary w-full flex-1 px-4"
+                  >
+                    <span className="btn-label">Pošaljite upit</span>
+                  </a>
+                )}
               </div>
             </div>
           </motion.div>
